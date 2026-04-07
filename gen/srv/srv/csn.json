@@ -12,6 +12,18 @@
         }
       }
     },
+    "User": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "UserEmail": {
+          "type": "cds.String"
+        }
+      }
+    },
     "mainService": {
       "@source": "srv/Service.cds",
       "kind": "service"
@@ -31,6 +43,29 @@
           "type": "cds.UUID"
         },
         "Name": {
+          "type": "cds.String"
+        }
+      }
+    },
+    "UserEmailserService": {
+      "@source": "srv/ServiceA.cds",
+      "kind": "service"
+    },
+    "UserEmailserService.Users": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "User"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "UserEmail": {
           "type": "cds.String"
         }
       }
