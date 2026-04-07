@@ -1,0 +1,4 @@
+VIEW mainService_Orders AS SELECT
+  Order_0.ID,
+  Order_0.Name
+FROM "ORDER" AS Order_0
